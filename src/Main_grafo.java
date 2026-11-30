@@ -60,5 +60,14 @@ public class Main_grafo
         }
 
         System.out.println("\nExperimento finalizado!");
+
+        try
+        {
+            Graficos.gerar(tempos);
+        }
+        catch (IOException e)
+        {
+            System.err.println("Erro ao gerar graficos: " + e.getMessage());
+        }
     }
 }
