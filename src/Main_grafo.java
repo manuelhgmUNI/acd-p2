@@ -21,7 +21,7 @@ public class Main_grafo
             {
                 for (int d = 0; d < densidades.length; d++)
                 {
-                    String arquivo = "grafos/sample" + vertices[v] + "-" + arestas[v][d] + ".gr";
+                    String arquivo = "src/grafos/sample" + vertices[v] + "-" + arestas[v][d] + ".gr";
 
                     System.out.println("\n+--------------------------------");
                     System.out.println("| Arquivo: " + arquivo);
