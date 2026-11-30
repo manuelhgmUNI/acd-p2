@@ -64,10 +64,19 @@ public class GrafoListaAdjacencia implements Grafo {
             int origem, int destino, double peso) {
         for (int i = 0; i < lista.get(origem).size(); i++) {
             Aresta aresta = lista.get(origem).get(i);
-            if (aresta.getDestino() == destino) {
-                lista.get(origem).set( i, new Aresta(origem, destino, peso));
+
+            if (aresta.getDestino() == destino)
+            {
+                if (peso < aresta.getPeso())
+                {
+                    lista.get(origem).set(i, new Aresta(origem, destino, peso));
+                }
                 return;
             }
+            /*if (aresta.getDestino() == destino) {
+                lista.get(origem).set( i, new Aresta(origem, destino, peso));
+                return;
+            }*/
         }
         lista.get(origem).add( new Aresta(origem, destino, peso) );
     }

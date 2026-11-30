@@ -65,8 +65,16 @@ public class GrafoMatrizAdjacencia implements Grafo {
         if (!ponderado) {
             peso = 1.0;
         }
+        
         boolean novaAresta = !existeAresta(origem, destino);
-        matriz.get(origem).set(destino, peso);
+
+        if (novaAresta || peso < matriz.get(origem).get(destino))
+        {
+            matriz.get(origem).set(destino, peso);
+        }
+
+        //boolean novaAresta = !existeAresta(origem, destino);
+        //matriz.get(origem).set(destino, peso);
         if (!direcionado && origem != destino) {
             matriz.get(destino).set(origem, peso);
         }

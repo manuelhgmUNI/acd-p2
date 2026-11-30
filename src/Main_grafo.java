@@ -1,224 +1,64 @@
+import java.io.IOException;
 
-public class Main_grafo 
+public class Main_grafo
 {
-    public static void main(String[] args) 
+    public static void main(String[] args)
     {
-        int exatidção = 10; // numero de vezes q os algoritimos vão ser executados pra poder fazer uma média
-        int alg_num = 9; // numero de algoritimos
-        int ponderado = 2; // se 0 o grafo n é ponderado se 1 grafo ponderado 
-        int tam_max;
-        if (args.length > 1)
-            tam_max = Integer.parseInt(args[1]);
-        else 
-            tam_max = 100;
-        
-        if (tam_max % 10 != 0)
-            System.err.println("entrada: "+tam_max+"\nporem o segundo termo tem q ser multiplo de 10");
+        int repeticoes = 10;
 
-        int tam_vector = tam_max/10;
-        long[][][][][][] tempos = new long[alg_num][2][2][ponderado][exatidção][tam_vector]; // o [2] aqui é pra diferenciar da lista e da matriz e o outro é direcionado e n derecionado
-        
-        // =======================================================================================================
-        // execução
-        
-        for (int i = 0; i < exatidção; i++)
+        int[] vertices = {100, 200, 500};
+
+        int[] densidades = {20, 40, 60, 80, 100};
+
+        int[][] arestas = {{1980, 3960, 5940, 7920, 9900}, {7960, 15920, 23880, 31840, 39800}, {49900, 99800, 149700, 199600, 249500}};
+
+        // [algoritmo][representacao][vertices][densidade][repeticao]
+        long[][][][][] tempos = new long[2][2][3][5][repeticoes];
+
+        try
         {
-            for (int j = 0; j < ponderado; j++)
+            for (int v = 0; v < vertices.length; v++)
             {
-                boolean bpon = false; // n ponderado
-                if (j == 0) // ponderado
+                for (int d = 0; d < densidades.length; d++)
                 {
-                    bpon = true;
-                }
+                    String arquivo = "grafos/sample" + vertices[v] + "-" + arestas[v][d] + ".gr";
 
-                for (int k = 0; k < 2; k++)
-                {
-                    boolean bdir = false; // n direcionado
-                    if (k == 1) // direcionado
+                    System.out.println("\n+--------------------------------");
+                    System.out.println("| Arquivo: " + arquivo);
+                    System.out.println("| Vertices: " + vertices[v]);
+                    System.out.println("| Arestas: " + arestas[v][d]);
+                    System.out.println("| Densidade: " + densidades[d] / 100.0);
+                    System.out.println("+--------------------------------");
+
+                    for (int r = 0; r < repeticoes; r++)
                     {
-                        bdir = true;
-                    }
-                    for (int l = 0; l < 2; l++)
-                    {
-                        for (int tam = 10 ; tam <= tam_max; tam *= 10)
+                        for (int rep = 0; rep < 2; rep++)
                         {
-                            int tindex = tam/10;
-                            tindex -= 1;
+                            // rep 0 = Lista
+                            // rep 1 = Matriz
 
-                            Grafo grafo;
-                            if (l == 0) // lista
-                            {
-                                grafo = new GrafoListaAdjacencia(tam, bdir, bpon);
-                            }
-                            else // matriz
-                            {
-                                grafo = new GrafoMatrizAdjacencia(tam, bdir, bpon);
-                            }
-                            /*
-                            // obrigatorios
-                            0 = dijk
-                            1 = bell
-                            
-                            // opicionais
-                            2 = floyd
-                            3 = ford
-                            4 = bfs
-                            5 = dfs
-                            6 = topo
-                            7 = krus
-                            8 = prim
-                            */
-                            int alg_cont = 0;
-                            
-                            // 0
+                            Grafo grafo = LeitorGrafo.carregar(arquivo, rep == 1);
+
+                            // Dijkstra
                             Dijkstra dijkstra = new Dijkstra(grafo);
                             dijkstra.calcular(0);
-                            tempos[alg_cont][l][k][j][i][tindex] = dijkstra.tempo();
+                            tempos[0][rep][v][d][r] = dijkstra.tempo();
 
-                            // 1
-                            BellmanFord bellmanFord = new BellmanFord(grafo);
-                            bellmanFord.calcular(0);
-                            tempos[alg_cont][l][k][j][i][tindex] = bellmanFord.tempo();
-
-                            /*
-                            // 2
-                            FloydWarshall floydWarshall = new FloydWarshall(grafo);
-                            floydWarshall.calcular();
-                            tempos[alg_cont][l][k][j][i][tindex] = floydWarshall.tempo();
-                            
-                            // 3
-                            FordFulkerson fordFulkerson = new FordFulkerson(grafo);
-                            fordFulkerson.calcular(0, i);
-                            tempos[alg_cont][l][k][j][i][tindex] = dijkstra.tempo();
-                            */
-
-                            
-
-
-
-
-                            
-                            
-                            
-                            
+                            // Bellman-Ford
+                            BellmanFord bellman = new BellmanFord(grafo);
+                            bellman.calcular(0);
+                            tempos[1][rep][v][d][r] = bellman.tempo();
                         }
                     }
                 }
             }
         }
-        
-
-
-
-
-        // parte antiga
-        int test = 0;
-        if (args.length > 0)
-            test = Integer.parseInt(args[0]);
-        //System.out.println(test);
-        if (test == 1) 
+        catch (IOException e)
         {
-            // ==================================
-            // TESTE 1: LISTA DE ADJACENCIA
-            // ==================================
-
-            System.out.println("===== TESTE LISTA =====");
-
-            Grafo lista = new GrafoListaAdjacencia(
-                4,
-                true,
-                true
-            );
-
-            lista.adicionarAresta(0, 1, 10);
-            lista.adicionarAresta(0, 2, 5);
-            lista.adicionarAresta(1, 2, 3);
-            lista.adicionarAresta(2, 3, 2);
-
-            lista.imprimirGrafo();
-
-
-            // ==================================
-            // TESTE 2: MATRIZ DE ADJACENCIA
-            // ==================================
-
-            System.out.println("\n===== TESTE MATRIZ =====");
-
-            Grafo matriz = new GrafoMatrizAdjacencia(
-                4,
-                true,
-                true
-            );
-
-            matriz.adicionarAresta(0, 1, 10);
-            matriz.adicionarAresta(0, 2, 5);
-            matriz.adicionarAresta(1, 2, 3);
-            matriz.adicionarAresta(2, 3, 2);
-
-            matriz.imprimirGrafo();
-
-
-            // ==================================
-            // TESTE 3: CONSULTAR VIZINHOS
-            // ==================================
-
-            System.out.println("\n===== VIZINHOS DO VERTICE 0 =====");
-
-            for (Aresta aresta : lista.getVizinhos(0)) {
-
-                System.out.println(aresta);
-            }
-
-
-            // ==================================
-            // TESTE 4: ADICIONAR VERTICE
-            // ==================================
-
-            System.out.println("\n===== ADICIONANDO VERTICE =====");
-
-            int novoVertice = lista.adicionarVertice();
-
-            System.out.println("Novo vertice: " + novoVertice);
-
-            lista.adicionarAresta(3, novoVertice, 15);
-
-            lista.imprimirGrafo();
-
-
-            // ==================================
-            // TESTE 5: GRAFO NAO DIRECIONADO
-            // ==================================
-
-            System.out.println("\n===== GRAFO NAO DIRECIONADO =====");
-
-            Grafo naoDirecionado = new GrafoListaAdjacencia(
-                3,
-                false,
-                true
-            );
-
-            naoDirecionado.adicionarAresta(0, 1, 8);
-            naoDirecionado.adicionarAresta(1, 2, 4);
-
-            naoDirecionado.imprimirGrafo();
-
-
-            // ==================================
-            // TESTE 6: GRAFO NAO PONDERADO
-            // ==================================
-
-            System.out.println("\n===== GRAFO NAO PONDERADO =====");
-
-            Grafo naoPonderado = new GrafoMatrizAdjacencia(
-                3,
-                true,
-                false
-            );
-
-            naoPonderado.adicionarAresta(0, 1);
-            naoPonderado.adicionarAresta(1, 2);
-
-            naoPonderado.imprimirGrafo();
+            System.err.println("Erro ao carregar grafo: " + e.getMessage());
+            return;
         }
+
+        System.out.println("\nExperimento finalizado!");
     }
 }
