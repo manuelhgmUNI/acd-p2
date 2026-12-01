@@ -341,40 +341,49 @@ public class Main_grafo
                     }
                     break;
 
-                case 5: // BFS
-                    List<Integer> resultadoBFS = BFS.executar(grafo, origem);
+                case 5:
                     System.out.println("BFS");
+                    BFS bfs = new BFS();
+                    List<Integer> resultadoBFS = bfs.executar(grafo, origem);
                     System.out.println("Resultado: " + resultadoBFS);
-                    System.out.println("Tempo: " + BFS.tempo() + " ns");
+                    System.out.println("Tempo: " + bfs.tempo() + " ns");
                     break;
 
-                case 6: // DFS
+                case 6:
                     System.out.println("DFS");
-                    List<Integer> resultadoDFS = DFS.executar(grafo, origem);
+                    DFS dfs = new DFS();
+                    List<Integer> resultadoDFS = dfs.executar(grafo, origem);
                     System.out.println("Resultado: " + resultadoDFS);
-                    System.out.println("Tempo: " + DFS.tempo() + " ns");
+                    System.out.println("Tempo: " + dfs.tempo() + " ns");
                     break;
 
-                case 7: // Ordenação Topológica
-                    System.out.println("Ordenação Topológica");
-                    List<Integer> resultadoTopo = OrdenacaoTopologica.executar(grafo);
+                case 7:
+                    System.out.println("Ordenacao Topologica");
+                    OrdenacaoTopologica topologica = new OrdenacaoTopologica();
+                    List<Integer> resultadoTopo = topologica.executar(grafo);
                     System.out.println("Resultado: " + resultadoTopo);
-                    System.out.println("Tempo: " + OrdenacaoTopologica.tempo() + " ns");
+                    System.out.println("Tempo: " + topologica.tempo() + " ns");
                     break;
 
-                case 8: // Kruskal
+
+                case 8:
                     System.out.println("Kruskal");
-                    List<Aresta> resultadoKruskal = Kruskal.executar(grafo);
-                    System.out.println("Resultado: " + resultadoKruskal);
-                    System.out.println("Tempo: " + Kruskal.tempo() + " ns");
+                    Kruskal kruskal = new Kruskal();
+                    List<Aresta> resultadoKruskal = kruskal.executar(grafo);
+                    imprimirArestas(resultadoKruskal);
+                    System.out.println("Tempo: " + kruskal.tempo() + " ns");
                     break;
 
-                case 9: // Prim
+                case 9:
                     System.out.println("Prim");
-                    List<Aresta> resultadoPrim = Prim.executar(grafo);
-                    System.out.println("Resultado: " + resultadoPrim);
-                    System.out.println("Tempo: " + Prim.tempo() + " ns");
+                    Prim prim = new Prim();
+                    List<Aresta> resultadoPrim = prim.executar(grafo);
+                    imprimirArestas(resultadoPrim);
+                    System.out.println("Tempo: " + prim.tempo() + " ns");
                     break;
+
+                default:
+                    System.out.println("Algoritmo invalido!");
             }
         }
         catch (IllegalArgumentException | IllegalStateException e)
