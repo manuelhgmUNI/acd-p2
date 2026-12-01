@@ -4,6 +4,14 @@ import java.util.Comparator;
 import java.util.List;
 
 public class Kruskal {
+    private static long tempo;
+
+    public static long tempo()
+    {
+        return tempo;
+    }
+
+
     public static List<Aresta> executar(Grafo grafo) {
 
         // Verifica se o grafo e nao direcionado.
@@ -18,6 +26,8 @@ public class Kruskal {
 
         int quantidadeVertices = grafo.getQuantidadeVertices();
         List<Aresta> resultado = new ArrayList<>();
+
+        tempo = System.nanoTime();
 
         // Um grafo com zero ou um vertice nao possui arestas na AGM.
         if (quantidadeVertices <= 1) {
@@ -73,6 +83,7 @@ public class Kruskal {
             }
         }
 
+        tempo = System.nanoTime() - tempo;
         // Se nao conectou todos os vertices, o grafo e desconexo.
         if (resultado.size() != quantidadeVertices - 1) {
             throw new IllegalStateException( "Nao existe arvore geradora minima: grafo desconexo." );

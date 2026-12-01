@@ -4,6 +4,15 @@ import java.util.List;
 import java.util.PriorityQueue;
 
 public class Prim {
+
+    private static long tempo;
+
+    public static long tempo()
+    {
+        return tempo;
+    }
+
+
     public static List<Aresta> executar(Grafo grafo) {
 
         // Verifica se o grafo e nao direcionado.
@@ -34,6 +43,8 @@ public class Prim {
 
         // Adiciona as arestas que saem do vertice inicial.
         fila.addAll(grafo.getVizinhos(0));
+
+        tempo = System.nanoTime();
 
         // Continua enquanto houver arestas na fila.
         while (!fila.isEmpty() && resultado.size() < quantidadeVertices - 1) {
@@ -73,6 +84,7 @@ public class Prim {
             }
         }
 
+        tempo = System.nanoTime() - tempo;        
         // Verifica se todos os vertices foram conectados.
         if (resultado.size() != quantidadeVertices - 1) {
             throw new IllegalStateException( "Nao existe arvore geradora minima: grafo desconexo." );

@@ -341,41 +341,34 @@ public class Main_grafo
                     }
                     break;
 
-                case 5:
-                    System.out.println("BFS");
-
-                    List<Integer> bfs = BFS.executar(grafo, origem);
-                    System.out.println("Ordem de visita: " + bfs);
+                case 5: // BFS
+                    List<Integer> resultadoBFS = BFS.executar(grafo, origem);
+                    System.out.println("Resultado: " + resultadoBFS);
+                    System.out.println("Tempo: " + BFS.tempo() + " ns");
                     break;
 
-                case 6:
-                    System.out.println("DFS");
-
-                    List<Integer> dfs = DFS.executar(grafo, origem);
-                    System.out.println("Ordem de visita: " + dfs);
+                case 6: // DFS
+                    List<Integer> resultadoDFS = DFS.executar(grafo, origem);
+                    System.out.println("Resultado: " + resultadoDFS);
+                    System.out.println("Tempo: " + DFS.tempo() + " ns");
                     break;
 
-                case 7:
-                    System.out.println("Ordenacao topologica");
-
-                    List<Integer> ordem =
-                        OrdenacaoTopologica.executar(grafo);
-
-                    System.out.println("Ordem: " + ordem);
+                case 7: // Ordenação Topológica
+                    List<Integer> resultadoTopo = OrdenacaoTopologica.executar(grafo);
+                    System.out.println("Resultado: " + resultadoTopo);
+                    System.out.println("Tempo: " + OrdenacaoTopologica.tempo() + " ns");
                     break;
 
-                case 8:
-                    System.out.println("Kruskal");
-
-                    List<Aresta> kruskal = Kruskal.executar(grafo);
-                    imprimirArestas(kruskal);
+                case 8: // Kruskal
+                    List<Aresta> resultadoKruskal = Kruskal.executar(grafo);
+                    System.out.println("Resultado: " + resultadoKruskal);
+                    System.out.println("Tempo: " + Kruskal.tempo() + " ns");
                     break;
 
-                case 9:
-                    System.out.println("Prim");
-
-                    List<Aresta> prim = Prim.executar(grafo);
-                    imprimirArestas(prim);
+                case 9: // Prim
+                    List<Aresta> resultadoPrim = Prim.executar(grafo);
+                    System.out.println("Resultado: " + resultadoPrim);
+                    System.out.println("Tempo: " + Prim.tempo() + " ns");
                     break;
             }
         }

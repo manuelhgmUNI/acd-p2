@@ -2,6 +2,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DFS {
+
+    private static long tempo;
+
+    public static long tempo()
+    {
+        return tempo;
+    }
+
     public static List<Integer> executar( Grafo grafo, int verticeInicial ) {
 
         // Verifica se o vertice inicial existe.
@@ -14,10 +22,14 @@ public class DFS {
 
         // Lista que armazena a ordem de visita.
         List<Integer> ordemVisita = new ArrayList<>();
-
+        
+        tempo = System.nanoTime();
+        
         // Inicia a busca recursiva.
         visitar(grafo, verticeInicial, visitado, ordemVisita);
 
+        tempo = System.nanoTime() - tempo;        
+        
         // Retorna o resultado.
         return ordemVisita;
     }

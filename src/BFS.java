@@ -4,6 +4,14 @@ import java.util.List;
 import java.util.Queue;
 
 public class BFS {
+
+    private static long tempo;
+
+    public static long tempo()
+    {
+        return tempo;
+    }
+
     public static List<Integer> executar( Grafo grafo, int verticeInicial ) {
 
         // Verifica se o vertice inicial existe.
@@ -25,6 +33,8 @@ public class BFS {
 
         // Insere o vertice inicial na fila.
         fila.add(verticeInicial);
+
+        tempo = System.nanoTime();
 
         // Continua enquanto existirem vertices na fila.
         while (!fila.isEmpty()) {
@@ -54,6 +64,8 @@ public class BFS {
                 }
             }
         }
+
+        tempo = System.nanoTime() - tempo;        
         // Retorna a ordem da busca.
         return ordemVisita;
     }

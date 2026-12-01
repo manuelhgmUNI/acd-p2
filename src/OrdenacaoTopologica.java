@@ -4,6 +4,14 @@ import java.util.List;
 import java.util.Queue;
 
 public class OrdenacaoTopologica {
+
+    private static long tempo;
+
+    public static long tempo()
+    {
+        return tempo;
+    }
+
     public static List<Integer> executar(Grafo grafo) {
 
         // A ordenacao topologica exige um grafo direcionado.
@@ -20,6 +28,8 @@ public class OrdenacaoTopologica {
 
         // Guarda a ordem topologica encontrada.
         List<Integer> ordem = new ArrayList<>();
+
+        tempo = System.nanoTime();
 
         // Calcula o grau de entrada de cada vertice.
         for (int origem = 0; origem < quantidadeVertices; origem++) {
@@ -63,10 +73,13 @@ public class OrdenacaoTopologica {
             }
         }
 
+        tempo = System.nanoTime() - tempo;
+
         // Se nem todos os vertices foram processados, existe pelo menos um ciclo no grafo.
         if (ordem.size() != quantidadeVertices) {
             throw new IllegalStateException("Nao existe ordenacao topologica: o grafo possui ciclo.");
         }
+
         return ordem;
     }
 }
