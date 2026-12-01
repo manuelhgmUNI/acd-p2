@@ -343,29 +343,34 @@ public class Main_grafo
 
                 case 5: // BFS
                     List<Integer> resultadoBFS = BFS.executar(grafo, origem);
+                    System.out.println("BFS");
                     System.out.println("Resultado: " + resultadoBFS);
                     System.out.println("Tempo: " + BFS.tempo() + " ns");
                     break;
 
                 case 6: // DFS
+                    System.out.println("DFS");
                     List<Integer> resultadoDFS = DFS.executar(grafo, origem);
                     System.out.println("Resultado: " + resultadoDFS);
                     System.out.println("Tempo: " + DFS.tempo() + " ns");
                     break;
 
                 case 7: // Ordenação Topológica
+                    System.out.println("Ordenação Topológica");
                     List<Integer> resultadoTopo = OrdenacaoTopologica.executar(grafo);
                     System.out.println("Resultado: " + resultadoTopo);
                     System.out.println("Tempo: " + OrdenacaoTopologica.tempo() + " ns");
                     break;
 
                 case 8: // Kruskal
+                    System.out.println("Kruskal");
                     List<Aresta> resultadoKruskal = Kruskal.executar(grafo);
                     System.out.println("Resultado: " + resultadoKruskal);
                     System.out.println("Tempo: " + Kruskal.tempo() + " ns");
                     break;
 
                 case 9: // Prim
+                    System.out.println("Prim");
                     List<Aresta> resultadoPrim = Prim.executar(grafo);
                     System.out.println("Resultado: " + resultadoPrim);
                     System.out.println("Tempo: " + Prim.tempo() + " ns");
